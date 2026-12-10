@@ -5,9 +5,10 @@ local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local LocalPlayer = Players.LocalPlayer
 
--- Mesafe Sabitleri
+-- Mesafe ve Süre Sabitleri
 local NORMAL_OFFSET = CFrame.new(0, 0, 1.5)
 local SPAM_OFFSET = CFrame.new(0, 0, 1.0)
+local CYCLE_DURATION = 5 -- Her oyuncuda 5 saniye bekleme
 
 -- CoreGui Güvenlik ve İzin Kontrolü
 local parentContainer = LocalPlayer:WaitForChild("PlayerGui")
@@ -293,7 +294,7 @@ local versionLabel = Instance.new("TextLabel", settingsTabFrame)
 versionLabel.Size = UDim2.new(0.9, 0, 0, 20)
 versionLabel.Position = UDim2.new(0.05, 0, 1, -25)
 versionLabel.BackgroundTransparency = 1
-versionLabel.Text = "Sürüm: v1.3"
+versionLabel.Text = "Sürüm: v1.4"
 versionLabel.TextColor3 = Color3.fromRGB(130, 130, 130)
 versionLabel.Font = Enum.Font.SourceSansItalic
 versionLabel.TextSize = 13
@@ -335,7 +336,7 @@ end)
 
 bindClick(deleteGuiBtn, function() destroyGui() end, false)
 
--- Liste Güncelleme (Hata Düzeltildi)
+-- Liste Güncelleme
 local function updatePlayerList(frame, selectedVar, buttonTable, connTable, isSpamList)
     if not screenGui or not screenGui.Parent or not frame then return end
     clearConnections(connTable)
@@ -501,7 +502,7 @@ task.spawn(function()
                 if targetRoot and targetHum and targetHum.Health > 0 then
                     currentCycleTarget = target
                     local elapsed = 0
-                    while elapsed < 5 and cycleActive and screenGui and screenGui.Parent do
+                    while elapsed < CYCLE_DURATION and cycleActive and screenGui and screenGui.Parent do
                         if not target:IsDescendantOf(Players) or not target.Character or not target.Character:FindFirstChild("HumanoidRootPart") then
                             break
                         end
